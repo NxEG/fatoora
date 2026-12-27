@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاتورة — فاتورة عربية جاهزة للطباعة بدون حساب</title>
+<meta name="description" content="أنشئ فاتورة عربية بضريبة وإجمالى تلقائى، واطبعها أو نزّلها PDF على A4. بدون حساب، بدون إنترنت بعد أول تحميل، وكل بياناتك على جهازك.">
+<meta name="theme-color" content="#14202E">
+<link rel="canonical" href="https://nxeg.github.io/fatoora/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="فاتورة — فاتورة عربية جاهزة للطباعة">
+<meta property="og:description" content="بنود وضريبة وإجمالى تلقائى، طباعة A4 أو PDF، بدون حساب وبدون إنترنت.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nxeg.github.io/fatoora/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 11h14M9 16h14M9 21h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div>
+      <h1>فاتورة</h1>
+      <p class="tag">فاتورة عربية جاهزة للطباعة — بدون حساب</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-label="بيانات الفاتورة">
+    <div class="field">
+      <label for="bizName">اسم المنشأة</label>
+      <input id="bizName" autocomplete="organization" placeholder="مثال: ورشة النور للنجارة">
+    </div>
+    <div class="field two">
+      <div><label for="bizPhone">تليفون</label><input id="bizPhone" inputmode="tel" autocomplete="tel" placeholder="٠١xxxxxxxxx"></div>
+      <div><label for="bizTax">الرقم الضريبى (اختيارى)</label><input id="bizTax" inputmode="numeric" placeholder="٠٠٠-٠٠٠-٠٠٠"></div>
+    </div>
+    <div class="field">
+      <label for="bizAddr">عنوان المنشأة</label>
+      <input id="bizAddr" autocomplete="street-address" placeholder="المدينة، الشارع">
+    </div>
+
+    <hr>
+
+    <div class="field">
+      <label for="cliName">اسم العميل</label>
+      <input id="cliName" autocomplete="off" placeholder="اسم العميل أو الشركة">
+    </div>
+    <div class="field two">
+      <div><label for="cliPhone">تليفون العميل</label><input id="cliPhone" inputmode="tel" placeholder="اختيارى"></div>
+      <div><label for="cliTax">الرقم الضريبى للعميل</label><input id="cliTax" inputmode="numeric" placeholder="اختيارى"></div>
+    </div>
+    <div class="field">
+      <label for="cliAddr">عنوان العميل</label>
+      <input id="cliAddr" placeholder="اختيارى">
+    </div>
+
+    <hr>
+
+    <div class="field two">
+      <div><label for="invNo">رقم الفاتورة</label><input id="invNo" inputmode="numeric"></div>
+      <div><label for="invDate">تاريخ الإصدار</label><input id="invDate" inputmode="numeric" placeholder="٢٧/١٢/٢٠٢٦"></div>
+    </div>
+    <div class="field two">
+      <div><label for="invDue">تاريخ الاستحقاق (اختيارى)</label><input id="invDue" inputmode="numeric" placeholder="١٠/١/٢٠٢٧"></div>
+      <div><label for="invCur">العملة</label>
+        <select id="invCur">
+          <option value="EGP">ج.م — جنيه مصرى</option>
+          <option value="SAR">ر.س — ريال سعودى</option>
+          <option value="AED">د.إ — درهم إماراتى</option>
+          <option value="USD">$ — دولار</option>
+        </select>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="items-head">
+      <span class="lbl">البنود</span>
+      <button type="button" id="addItem" class="mini">+ بند</button>
+    </div>
+    <div id="items" class="items"></div>
+
+    <div class="field two">
+      <div><label for="discount">خصم (مبلغ)</label><input id="discount" inputmode="decimal" value="٠"></div>
+      <div><label for="vatRate">الضريبة ٪</label><input id="vatRate" inputmode="decimal" value="١٤"></div>
+    </div>
+    <div class="field">
+      <label for="notes">ملاحظات أو شروط دفع</label>
+      <textarea id="notes" rows="2" placeholder="مثال: السداد خلال ١٥ يومًا"></textarea>
+    </div>
+
+    <p class="hint" id="storeHint">بياناتك محفوظة على جهازك فقط.</p>
+
+    <div class="actions">
+      <button type="button" id="printBtn" class="primary">طباعة / حفظ PDF</button>
+      <button type="button" id="newBtn" class="ghost">فاتورة جديدة</button>
+      <button type="button" id="clearBtn" class="ghost">مسح الكل</button>
+    </div>
+
+    <details class="help">
+      <summary>إزاى تطلع PDF نضيف؟</summary>
+      <p>فى نافذة الطباعة اختار <b>المقاس A٤</b>، و<b>الهوامش: بلا</b> (Margins: None)، وشيل <b>رأس وتذييل الصفحة</b> (Headers and footers) — بعد كده اختار «حفظ كـ PDF».</p>
+    </details>
+  </section>
+
+  <section class="preview" aria-label="معاينة الفاتورة">
+    <div class="preview-bar">
+      <span>معاينة A٤</span>
+      <span class="totals-mini" id="miniTotals"></span>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+</main>
+
+<div id="printArea" aria-hidden="true"></div>
+<style id="pageSize">@page { size: A4 portrait; margin: 0; }</style>
+
+<footer class="site-foot">
+  <a href="privacy.html">الخصوصية</a> · <a href="licenses.html">التراخيص</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
